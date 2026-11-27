@@ -54,6 +54,14 @@ namespace GodsAboveHellBelow
             }
         }
 
+        public void TraversePath(Action<MazeCell> mazeCellCB)
+        {
+            foreach (MazeCell cell in pathStack)
+            {
+                mazeCellCB(cell);
+            }
+        }
+
         private void WalkMaze(MazeCell neighbor)
         {
             if (neighbor != null)

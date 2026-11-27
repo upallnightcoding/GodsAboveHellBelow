@@ -33,6 +33,10 @@ namespace GodsAboveHellBelow
         public void MarkAsPath() => path = MazeCellPath.PATH;
         public void MarkPathAsEnding() => path = MazeCellPath.END;
 
+        public bool IsPathStartingCell() => (path == MazeCellPath.START);
+        public bool IsPathEndingCell() => (path == MazeCellPath.END);
+        public bool IsPathCell() => (path == MazeCellPath.PATH);
+
         public MazeCellPath GetMazePath() => path;
 
         private MazeCellPath path = MazeCellPath.NONE;
