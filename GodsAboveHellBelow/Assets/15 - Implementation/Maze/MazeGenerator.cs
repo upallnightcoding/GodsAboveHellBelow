@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System;
+using System.Linq;
 
 namespace GodsAboveHellBelow
 {
@@ -17,6 +18,8 @@ namespace GodsAboveHellBelow
         private Stack<MazeCell> pathStack;
 
         private MazeCell startingCell = null;
+
+        public delegate void TraversePathCB<T>(ref T item);
 
         public MazeGenerator(int width, int height)
         {
@@ -54,6 +57,15 @@ namespace GodsAboveHellBelow
             }
         }
 
+        /*public void TraversePath(TraversePathCB<MazeCell> callback)
+        {
+
+            for (int i = 0; i < pathStack.Count; i++)
+            {
+                callback?.Invoke(ref pathStack[i]);
+            }
+        }*/
+
         public void TraversePath(Action<MazeCell> mazeCellCB)
         {
             foreach (MazeCell cell in pathStack)
@@ -80,6 +92,7 @@ namespace GodsAboveHellBelow
         {
             int size = pathStack.Count;
             int count = 0;
+            MazeCell prevMazeCell = null;
 
             foreach (MazeCell cell in pathStack)
             {
@@ -87,12 +100,17 @@ namespace GodsAboveHellBelow
                 {
                     cell.MarkPathAsStarting();
                     startingCell = cell;
+                    prevMazeCell = cell;
                 } else if (count == (size - 1))
                 {
                     cell.MarkPathAsEnding();
+                    prevMazeCell.ForwardPathDirection = prevMazeCell.GetNextMazeCellDir(cell);
                 } else
                 {
                     cell.MarkAsPath();
+                    prevMazeCell.ForwardPathDirection = prevMazeCell.GetNextMazeCellDir(cell);
+                    cell.BackwardPathDirection = cell.GetNextMazeCellDir(prevMazeCell);
+                    prevMazeCell = cell;
                 }
 
                 count++;

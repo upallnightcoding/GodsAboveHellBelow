@@ -39,6 +39,9 @@ namespace GodsAboveHellBelow
 
         public MazeCellPath GetMazePath() => path;
 
+        public MazeCellPathDir ForwardPathDirection  { get; set; } = MazeCellPathDir.NONE;
+        public MazeCellPathDir BackwardPathDirection  { get; set; } = MazeCellPathDir.NONE;
+
         private MazeCellPath path = MazeCellPath.NONE;
 
         private MazeCellStatus status = MazeCellStatus.UNVISITED;

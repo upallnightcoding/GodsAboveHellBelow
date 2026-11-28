@@ -301,6 +301,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GodsAboveHellBelow.GeneratedMazeCntrl
   mazePrefab: {fileID: 8312476509598352103, guid: 3e8be240f877a14438eb355c3101e904, type: 3}
+  mazeData: {fileID: 11400000, guid: a542f148cf1d28143995701be112e61b, type: 2}
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0

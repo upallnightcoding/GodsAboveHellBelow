@@ -1,3 +1,5 @@
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace GodsAboveHellBelow
@@ -6,21 +8,60 @@ namespace GodsAboveHellBelow
     {
         [Header("Parameters")]
         [SerializeField] private GameObject mazePrefab = null;
+        [SerializeField] private TheAwakeningSO mazeData = null;
 
         private MazeGenerator mazeGenerator = null;
         private CellCntrl prevCellCntrl = null;
         private MazeCell prevMazeCell = null;
 
+        private float size;
+
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
         {
+            size = mazeData.sizePlatform;
+
             mazeGenerator = new MazeGenerator(5, 5);
             MazeObject maze = mazeGenerator.GenerateMaze();
             //mazeGenerator.TraverseMaze(RenderMaze);
-            mazeGenerator.TraversePath(RenderPath);
+
+            prevMazeCell = null;
+            mazeGenerator.TraversePath(RenderTestPath);
+            
+            prevMazeCell = null;
+            mazeGenerator.TraversePath(GenerateWorld);
         }
 
-        private void RenderPath(MazeCell mazeCell)
+        private void GenerateWorld(MazeCell mazeCell)
+        {
+            Vector3 position = new(mazeCell.Col * size, 0.0f, mazeCell.Row * size);
+
+            if (prevMazeCell == null)
+            {
+                Instantiate(mazeData.prefabStart, position, Quaternion.identity);
+                prevMazeCell = mazeCell;
+            }
+            else
+            {
+                if (mazeCell.IsPathEndingCell())
+                {
+                    Instantiate(mazeData.prefabEnd, position, Quaternion.identity);
+                }
+                else
+                {
+                    int prevDir = (int)mazeCell.BackwardPathDirection;
+                    int nextDir = (int)mazeCell.ForwardPathDirection;
+                    int directionCode = prevDir + nextDir;
+
+                    TheAwakeningSO.PrefabPositionRecord record = mazeData.GetPrefabPosition(directionCode);
+
+                    Instantiate(record.prefab, position, Quaternion.Euler(0.0f, record.yRotation, 0.0f));
+                }
+            }
+
+        }
+
+        private void RenderTestPath(MazeCell mazeCell)
         {
             Vector3 position = new (mazeCell.Col, 0, mazeCell.Row);
 
@@ -30,7 +71,7 @@ namespace GodsAboveHellBelow
 
             if (prevMazeCell != null)
             {
-                prevCellCntrl.SetText(prevMazeCell.GetNextMazeCellDir(mazeCell).ToString());    
+                prevCellCntrl.SetText(prevMazeCell.ForwardPathDirection.ToString());    
             }
 
             prevCellCntrl = cellCntrl;

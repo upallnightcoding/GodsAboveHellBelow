@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edb4329f7f7914e42a7522795f7a3946, type: 3}
+  m_Name: TheAwakeningSO
+  m_EditorClassIdentifier: Assembly-CSharp::TheAwakeningSO
+  prefabNorthSouth: {fileID: 2214919105647138385, guid: 8ccf1872a0e752c4e926d8bbe76db18f, type: 3}
+  prefabNorthEast: {fileID: 2680149334319018619, guid: d946467fce1de0e468ff093cb9f4b3a9, type: 3}
+  prefabStart: {fileID: 2214919105647138385, guid: dd4f5320699d4624b81f2d6fafd624e6, type: 3}
+  prefabEnd: {fileID: 2214919105647138385, guid: 55eb3443df3316348bf4fdf64e3bb07a, type: 3}
+  sizePlatform: 18
+  prefabPositions:
+  - directionCode: 12
+    prefab: {fileID: 2214919105647138385, guid: 8ccf1872a0e752c4e926d8bbe76db18f, type: 3}
+    yRotation: 0
+  - directionCode: 3
+    prefab: {fileID: 2214919105647138385, guid: 8ccf1872a0e752c4e926d8bbe76db18f, type: 3}
+    yRotation: 90
+  - directionCode: 10
+    prefab: {fileID: 2680149334319018619, guid: d946467fce1de0e468ff093cb9f4b3a9, type: 3}
+    yRotation: 0
+  - directionCode: 6
+    prefab: {fileID: 2680149334319018619, guid: d946467fce1de0e468ff093cb9f4b3a9, type: 3}
+    yRotation: 90
+  - directionCode: 5
+    prefab: {fileID: 2680149334319018619, guid: d946467fce1de0e468ff093cb9f4b3a9, type: 3}
+    yRotation: 180
+  - directionCode: 9
+    prefab: {fileID: 2680149334319018619, guid: d946467fce1de0e468ff093cb9f4b3a9, type: 3}
+    yRotation: 270
+  - directionCode: 8
+    prefab: {fileID: 2214919105647138385, guid: dd4f5320699d4624b81f2d6fafd624e6, type: 3}
+    yRotation: 0
+  - directionCode: 2
+    prefab: {fileID: 2214919105647138385, guid: dd4f5320699d4624b81f2d6fafd624e6, type: 3}
+    yRotation: 90
+  - directionCode: 4
+    prefab: {fileID: 2214919105647138385, guid: dd4f5320699d4624b81f2d6fafd624e6, type: 3}
+    yRotation: 180
+  - directionCode: 1
+    prefab: {fileID: 2214919105647138385, guid: dd4f5320699d4624b81f2d6fafd624e6, type: 3}
+    yRotation: 270
