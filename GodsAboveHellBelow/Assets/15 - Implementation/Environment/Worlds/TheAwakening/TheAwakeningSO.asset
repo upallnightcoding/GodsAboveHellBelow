@@ -16,13 +16,13 @@ MonoBehaviour:
   prefabNorthEast: {fileID: 2680149334319018619, guid: d946467fce1de0e468ff093cb9f4b3a9, type: 3}
   prefabStart: {fileID: 2214919105647138385, guid: dd4f5320699d4624b81f2d6fafd624e6, type: 3}
   prefabEnd: {fileID: 2214919105647138385, guid: 55eb3443df3316348bf4fdf64e3bb07a, type: 3}
-  sizePlatform: 18
+  sizePlatform: 42
   prefabPositions:
   - directionCode: 12
-    prefab: {fileID: 2214919105647138385, guid: 8ccf1872a0e752c4e926d8bbe76db18f, type: 3}
+    prefab: {fileID: 8849324184626892003, guid: 8ccf1872a0e752c4e926d8bbe76db18f, type: 3}
     yRotation: 0
   - directionCode: 3
-    prefab: {fileID: 2214919105647138385, guid: 8ccf1872a0e752c4e926d8bbe76db18f, type: 3}
+    prefab: {fileID: 8849324184626892003, guid: 8ccf1872a0e752c4e926d8bbe76db18f, type: 3}
     yRotation: 90
   - directionCode: 10
     prefab: {fileID: 2680149334319018619, guid: d946467fce1de0e468ff093cb9f4b3a9, type: 3}
