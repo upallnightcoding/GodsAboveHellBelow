@@ -26,7 +26,7 @@ Transform:
   m_GameObject: {fileID: 2680149334319018619}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 2.16, y: 0, z: -0.74}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -44,7 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23e2cad385ffa2c41a5c1026323ef990, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BaseNorthEastCntrl
-  floorPrefab: {fileID: 143620, guid: ccfb79dac1cda58479b0ca4f457a0644, type: 3}
+  floorPrefab: {fileID: 5531266879574370972, guid: 98a5669150dc8ee4489cbe93b5cbee6b, type: 3}
   roadPrefab: {fileID: 225220350886505354, guid: 917579e9f028be340a3fc101066f5e57, type: 3}
   elbowPrefab: {fileID: 8893426468208444102, guid: 24c3fd76decd35c4b946e214338e8fed, type: 3}
   tileSize: 6

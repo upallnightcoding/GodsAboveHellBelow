@@ -11,12 +11,24 @@ public class BaseNorthEastCntrl : MonoBehaviour
 
     void Start()
     {
+        Modifier roadModifer = new PrefabModifier(roadPrefab);
+        Modifier elbowModifer = new PrefabModifier(elbowPrefab);
+        Modifier floorModifer = new PrefabModifier(floorPrefab);
+
         new Framework(gameObject)
         .SetTileSize(6.0f)
-        .Board(7, floorPrefab, offset)
-        .RenderCol(roadPrefab, 0, 3, 3, 0.0f)
-        .RenderRow(roadPrefab, 1, 0, 3, 90.0f)
-        .Place(elbowPrefab, 0, 0)
-        .Build();
+        .SetRotation(roadModifer, 90.0f)
+        .CreateColObject(roadModifer, 3, 1, 0)
+        .SetRotation(roadModifer, 0.0f)
+        .CreateRowObject(roadModifer, 3, 0, 3)
+        .SetPosition(elbowModifer, 0, 0)
+        .SetRotation(elbowModifer, 270.0f)
+        .CreateObject(elbowModifer)
+        .CreateColObject(floorModifer, 5, -1, 1)
+        .CreateColObject(floorModifer, 5, -1, 0)
+        .CreateColObject(floorModifer, 5, -1, -1)
+        .CreateColObject(floorModifer, 3, -1, 3)
+        .CreateColObject(floorModifer, 3, -1, 2)
+        ;
     }
 }

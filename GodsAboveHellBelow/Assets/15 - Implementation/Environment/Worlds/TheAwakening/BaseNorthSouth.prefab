@@ -44,7 +44,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e59137943e2015a43be8e42158738261, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BaseNorthSouthCntrl
-  floorPrefab: {fileID: 143620, guid: ccfb79dac1cda58479b0ca4f457a0644, type: 3}
+  floorPrefab: {fileID: 5531266879574370972, guid: 98a5669150dc8ee4489cbe93b5cbee6b, type: 3}
   roadPrefab: {fileID: 225220350886505354, guid: 917579e9f028be340a3fc101066f5e57, type: 3}
-  pillarPrefab: {fileID: 7230486917074103093, guid: a84784c79da731f409d480be1a301222, type: 3}
+  alleyPrefab:
+  - {fileID: 3765581155276454693, guid: f508910003af3f146a3396e55fccfbc2, type: 3}
+  - {fileID: 5496108389507073631, guid: 3d5deb43b07ad8a4380d867dcc1c6ab5, type: 3}
+  - {fileID: 6493290766309566238, guid: 26f079de72a3e334ea6f6778ae3fae1e, type: 3}
+  - {fileID: 1376751089307211944, guid: f4dfd2ad0dfb50f498d0d4f34384d356, type: 3}
+  - {fileID: 353755792271566518, guid: d9eff8d233154ec47becd7969dc30777, type: 3}
   tileSize: 6
+  debris:
+  - {fileID: 199478, guid: 449c0e9f247e3cb438118a7359f9d188, type: 3}
+  - {fileID: 115596, guid: 6cc5ff3cac739ce4296fc450e86d98b4, type: 3}
+  - {fileID: 153938, guid: 07d13d5cd9301fd4f93f2613a783f83b, type: 3}
+  - {fileID: 198112, guid: d95fc4d48b06ca94d9fe069f4b85c841, type: 3}
+  - {fileID: 138376, guid: fc9dbfb7320cea2408e73e2df862ff62, type: 3}
