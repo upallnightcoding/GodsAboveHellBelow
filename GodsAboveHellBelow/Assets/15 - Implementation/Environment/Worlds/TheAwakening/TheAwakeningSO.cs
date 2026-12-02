@@ -8,8 +8,6 @@ namespace GodsAboveHellBelow
     public class TheAwakeningSO : ScriptableObject
     {
         [Header("World Prefabs ...")]
-        public GameObject prefabNorthSouth;
-        public GameObject prefabNorthEast;
         public GameObject prefabStart;
         public GameObject prefabEnd;
 

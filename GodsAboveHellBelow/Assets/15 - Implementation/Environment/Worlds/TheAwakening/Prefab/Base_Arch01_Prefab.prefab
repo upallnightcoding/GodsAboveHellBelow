@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5360269209929318145}
+  - component: {fileID: -5521455491447046768}
   m_Layer: 0
   m_Name: Base_Arch01_Prefab
   m_TagString: Untagged
@@ -32,6 +33,29 @@ Transform:
   - {fileID: 1409678362849333229}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &-5521455491447046768
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5531266879574370972}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aac44dd420ca9e544a1540c67d3c26b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Arch_Arch01_Cntrl
+  debris:
+  - {fileID: 199478, guid: 449c0e9f247e3cb438118a7359f9d188, type: 3}
+  - {fileID: 115596, guid: 6cc5ff3cac739ce4296fc450e86d98b4, type: 3}
+  - {fileID: 153938, guid: 07d13d5cd9301fd4f93f2613a783f83b, type: 3}
+  - {fileID: 198112, guid: d95fc4d48b06ca94d9fe069f4b85c841, type: 3}
+  archs:
+  - {fileID: 5496108389507073631, guid: 3d5deb43b07ad8a4380d867dcc1c6ab5, type: 3}
+  - {fileID: 6493290766309566238, guid: 26f079de72a3e334ea6f6778ae3fae1e, type: 3}
+  - {fileID: 1376751089307211944, guid: f4dfd2ad0dfb50f498d0d4f34384d356, type: 3}
+  - {fileID: 3765581155276454693, guid: f508910003af3f146a3396e55fccfbc2, type: 3}
+  - {fileID: 0}
 --- !u!1001 &1409678362849775239
 PrefabInstance:
   m_ObjectHideFlags: 0

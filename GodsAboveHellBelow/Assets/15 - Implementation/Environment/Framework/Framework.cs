@@ -34,7 +34,7 @@ public class Framework
         {
             for (int col = -n; col <= n; col++)
             {
-                modifier.SetPosition(col, row, tileSize);
+                modifier.SetColRow(col, row, tileSize);
 
                 CreateObject(null);
             }
@@ -47,7 +47,7 @@ public class Framework
     {
         for (int i = 0; i < count; i++)
         {
-            modifier.SetPosition(startCol + i, row, tileSize);
+            modifier.SetColRow(startCol + i, row, tileSize);
 
             CreateObject(modifier);
         }
@@ -59,7 +59,7 @@ public class Framework
     {
         for (int i = 0; i < count; i++)
         {
-            modifier.SetPosition(col, startRow - i, tileSize);
+            modifier.SetColRow(col, startRow - i, tileSize);
 
             CreateObject(modifier);
         }
@@ -71,10 +71,15 @@ public class Framework
     {
         for (int i = 0; i < modifier.GetCount(); i++)
         {
-            GameObject go = UnityEngine.Object.Instantiate(modifier.GetPrefab(), parent.transform);
-            go.transform.localPosition = modifier.GetPosition();
-            go.transform.localRotation = Quaternion.Euler(modifier.GetRotation());
-            go.transform.localScale = modifier.GetScale();
+            GameObject prefab = modifier.GetPrefab();
+
+            if (prefab != null)
+            {
+                GameObject go = UnityEngine.Object.Instantiate(prefab, parent.transform);
+                go.transform.localPosition = modifier.GetPosition();
+                go.transform.localRotation = Quaternion.Euler(modifier.GetRotation());
+                go.transform.localScale = modifier.GetScale();
+            }
         }
 
         return(this);
@@ -89,7 +94,7 @@ public class Framework
 
     public Framework SetPosition(Modifier modifier, int col, int row)
     {
-        modifier.SetPosition(col, row, tileSize);
+        modifier.SetColRow(col, row, tileSize);
 
         return(this);
     }
@@ -99,7 +104,7 @@ public class PrefabModifier : Modifier
 {
     private GameObject prefab = null;
 
-    public PrefabModifier(GameObject prefab)
+    public PrefabModifier(GameObject prefab) 
     {
         this.prefab = prefab;
     }
@@ -107,6 +112,47 @@ public class PrefabModifier : Modifier
     public override GameObject GetPrefab()
     {
         return(prefab);
+    }
+}
+
+public class MultiPrefabModifier : Modifier
+{
+    public GameObject[] prefab = null;
+    public int count = 1;
+    public float size = 1.0f;
+
+    public MultiPrefabModifier(
+        GameObject[] prefab, 
+        int col, 
+        int row, 
+        int count, 
+        float size
+    ) 
+    {
+        this.prefab = prefab;
+        this.count = count;
+        this.size = size;
+
+        SetColRow(col, row, 6.0f);
+    }
+
+    public override Vector3 GetPosition()
+    {
+        float x = (size > 0.0f) ? UnityEngine.Random.Range(-size, size) : 0.0f;
+        float z = (size > 0.0f) ? UnityEngine.Random.Range(-size, size) : 0.0f;
+
+        return(base.GetPosition() + new Vector3(x, 0.0f, z));
+    }
+
+    public override int GetCount()
+    {
+        return(count);
+    }
+
+    public override GameObject GetPrefab()
+    {
+
+        return(prefab[UnityEngine.Random.Range(0, prefab.Length)]);
     }
 }
 
@@ -124,7 +170,7 @@ public class Modifier
         
     }
 
-    public void SetPosition(int col, int row, float tileSize)
+    public void SetColRow(int col, int row, float tileSize)
     {
         this.col = col;
         this.row = row;
@@ -150,7 +196,6 @@ public class Modifier
     {
         return(rotation);
     }
-
 
     public virtual int GetCount()
     {

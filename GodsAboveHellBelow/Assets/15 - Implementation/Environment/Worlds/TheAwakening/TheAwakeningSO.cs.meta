@@ -1,2 +1,13 @@
 fileFormatVersion: 2
 guid: edb4329f7f7914e42a7522795f7a3946
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - prefabStart: {fileID: 2214919105647138385, guid: dd4f5320699d4624b81f2d6fafd624e6, type: 3}
+  - prefabEnd: {fileID: 2214919105647138385, guid: 55eb3443df3316348bf4fdf64e3bb07a, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -45,6 +45,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BaseNorthEastCntrl
   floorPrefab: {fileID: 5531266879574370972, guid: 98a5669150dc8ee4489cbe93b5cbee6b, type: 3}
+  planeFloorPrefab: {fileID: 5531266879574370972, guid: b255317be3edb1f4c837f307aca53170, type: 3}
   roadPrefab: {fileID: 225220350886505354, guid: 917579e9f028be340a3fc101066f5e57, type: 3}
   elbowPrefab: {fileID: 8893426468208444102, guid: 24c3fd76decd35c4b946e214338e8fed, type: 3}
   tileSize: 6
