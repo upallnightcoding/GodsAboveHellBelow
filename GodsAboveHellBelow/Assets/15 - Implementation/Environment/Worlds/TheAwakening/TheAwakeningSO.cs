@@ -13,6 +13,8 @@ namespace GodsAboveHellBelow
 
         public float sizePlatform;
 
+        public GameObject arenaPrefab;
+
         [Serializable]
         public struct PrefabPositionRecord
         {

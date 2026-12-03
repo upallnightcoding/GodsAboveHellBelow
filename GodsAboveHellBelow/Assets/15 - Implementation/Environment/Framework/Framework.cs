@@ -163,7 +163,9 @@ public class Modifier
     private float tileSize = 1.0f;
     public Vector3 rotation = Vector3.zero;
 
-    public System.Func<int, int, float, Vector3> positionFunc = GetDefaultPosition;
+    private Vector3 offset = new Vector3(0.0f, 0.0f, 0.0f);
+
+    public System.Func<int, int, float, Vector3, Vector3> positionFunc = GetDefaultPosition;
 
     public Modifier()
     {
@@ -177,14 +179,19 @@ public class Modifier
         this.tileSize = tileSize;
     }
 
-    private static Vector3 GetDefaultPosition(int col, int row, float tileSize)
+    public void SetOffset(Vector3 offset)
     {
-        return(new Vector3(col * tileSize, 0.0f, row * tileSize));
+        this.offset = offset;
+    }
+
+    private static Vector3 GetDefaultPosition(int col, int row, float tileSize, Vector3 offset)
+    {
+        return(new Vector3(col * tileSize, 0.0f, row * tileSize) + offset);
     }
 
     public virtual Vector3 GetPosition()
     {
-        return(positionFunc(col, row, tileSize));
+        return(positionFunc(col, row, tileSize, offset));
     }
 
     public virtual Vector3 GetScale()

@@ -57,20 +57,18 @@ namespace GodsAboveHellBelow
             }
         }
 
-        /*public void TraversePath(TraversePathCB<MazeCell> callback)
+        public void TraversePath(Action<MazeCell, PathRenderType> mazeCellCB)
         {
+            int count = 1;
+            int areaCount = pathStack.Count / 3;
 
-            for (int i = 0; i < pathStack.Count; i++)
-            {
-                callback?.Invoke(ref pathStack[i]);
-            }
-        }*/
-
-        public void TraversePath(Action<MazeCell> mazeCellCB)
-        {
             foreach (MazeCell cell in pathStack)
             {
-                mazeCellCB(cell);
+                PathRenderType type = (count++ % areaCount) == 0 ? PathRenderType.ARENA : PathRenderType.PATH;
+
+                Debug.Log($"count: {count}, areaCount: {areaCount}, type: {type}");
+
+                mazeCellCB(cell, type);
             }
         }
 
@@ -212,5 +210,13 @@ namespace GodsAboveHellBelow
         {
             return (UnityEngine.Random.Range(0, n));
         }
+    }
+
+    public enum PathRenderType
+    {
+        START,
+        END,
+        PATH,
+        ARENA
     }
 }

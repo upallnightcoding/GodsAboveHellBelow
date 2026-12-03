@@ -67,5 +67,6 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "GodsAboveHellBelow.slnx"
+    "dotnet.defaultSolution": "GodsAboveHellBelow.slnx",
+    "dotnet.enableWorkspaceBasedDevelopment": false
 }

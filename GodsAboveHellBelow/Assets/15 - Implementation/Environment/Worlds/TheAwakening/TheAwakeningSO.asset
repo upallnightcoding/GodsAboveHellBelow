@@ -12,11 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: edb4329f7f7914e42a7522795f7a3946, type: 3}
   m_Name: TheAwakeningSO
   m_EditorClassIdentifier: Assembly-CSharp::TheAwakeningSO
-  prefabNorthSouth: {fileID: 2214919105647138385, guid: 8ccf1872a0e752c4e926d8bbe76db18f, type: 3}
-  prefabNorthEast: {fileID: 2680149334319018619, guid: d946467fce1de0e468ff093cb9f4b3a9, type: 3}
   prefabStart: {fileID: 2214919105647138385, guid: dd4f5320699d4624b81f2d6fafd624e6, type: 3}
   prefabEnd: {fileID: 2214919105647138385, guid: 55eb3443df3316348bf4fdf64e3bb07a, type: 3}
   sizePlatform: 42
+  arenaPrefab: {fileID: 6598335188779808632, guid: 91be2ae2178366743a3daaaef1058cd2, type: 3}
   prefabPositions:
   - directionCode: 12
     prefab: {fileID: 8849324184626892003, guid: 8ccf1872a0e752c4e926d8bbe76db18f, type: 3}

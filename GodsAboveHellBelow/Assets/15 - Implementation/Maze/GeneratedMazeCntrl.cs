@@ -26,13 +26,13 @@ namespace GodsAboveHellBelow
             //mazeGenerator.TraverseMaze(RenderMaze);
 
             prevMazeCell = null;
-            mazeGenerator.TraversePath(RenderTestPath);
+            //mazeGenerator.TraversePath(RenderTestPath);
             
             prevMazeCell = null;
             mazeGenerator.TraversePath(GenerateWorld);
         }
 
-        private void GenerateWorld(MazeCell mazeCell)
+        private void GenerateWorld(MazeCell mazeCell, PathRenderType pathType)
         {
             Vector3 position = new(mazeCell.Col * size, 0.0f, mazeCell.Row * size);
 
@@ -51,11 +51,19 @@ namespace GodsAboveHellBelow
                 {
                     int prevDir = (int)mazeCell.BackwardPathDirection;
                     int nextDir = (int)mazeCell.ForwardPathDirection;
-                    int directionCode = prevDir + nextDir;
+                    int directionCode = prevDir + nextDir; 
 
-                    TheAwakeningSO.PrefabPositionRecord record = mazeData.GetPrefabPosition(directionCode);
+                    switch(pathType)
+                    {
+                        case PathRenderType.PATH:
+                            TheAwakeningSO.PrefabPositionRecord record = mazeData.GetPrefabPosition(directionCode);
+                            Instantiate(record.prefab, position, Quaternion.Euler(0.0f, record.yRotation, 0.0f));
+                            break;
+                        case PathRenderType.ARENA:
+                            Instantiate(mazeData.arenaPrefab, position, Quaternion.Euler(0.0f, 0.0f, 0.0f));
+                            break;
+                    }
 
-                    Instantiate(record.prefab, position, Quaternion.Euler(0.0f, record.yRotation, 0.0f));
                 }
             }
 

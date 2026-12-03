@@ -8,8 +8,6 @@ public class BaseNorthEastCntrl : MonoBehaviour
     [SerializeField] private GameObject elbowPrefab;
     [SerializeField] private float tileSize = 1.0f;
 
-    private Vector3 offset = new Vector3(0.0f, -8.0f, 0.0f);
-
     void Start()
     {
         Modifier roadModifer = new PrefabModifier(roadPrefab);
