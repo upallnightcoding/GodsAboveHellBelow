@@ -87,7 +87,8 @@ public class Framework
 
     public Framework SetRotation(Modifier modifier, float rotation)
     {
-        modifier.rotation = new Vector3(0.0f, rotation, 0.0f);  
+        //modifier.rotation = new Vector3(0.0f, rotation, 0.0f); 
+        modifier.SetRotation(rotation);
 
         return(this);
     }
@@ -161,7 +162,10 @@ public class Modifier
     private int col = 0;
     private int row = 0;
     private float tileSize = 1.0f;
-    public Vector3 rotation = Vector3.zero;
+    //public Vector3 rotation = Vector3.zero;
+
+    private float maxScale = 1.0f, minScale = 1.0f;
+    private float minRotation = 0.0f, maxRotation = 0.0f;
 
     private Vector3 offset = new Vector3(0.0f, 0.0f, 0.0f);
 
@@ -184,6 +188,24 @@ public class Modifier
         this.offset = offset;
     }
 
+    public void SetRotation(float rotation)
+    {
+        this.minRotation = rotation;
+        this.maxRotation = rotation;
+    }
+
+    public void SetRotationRange(float minRotation, float maxRotation)
+    {
+        this.minRotation = minRotation;
+        this.maxRotation = maxRotation;
+    }
+
+    public void SetScale(float minScale, float maxScale)
+    {
+        this.minScale = minScale;
+        this.maxScale = maxScale;
+    }
+
     private static Vector3 GetDefaultPosition(int col, int row, float tileSize, Vector3 offset)
     {
         return(new Vector3(col * tileSize, 0.0f, row * tileSize) + offset);
@@ -196,12 +218,16 @@ public class Modifier
 
     public virtual Vector3 GetScale()
     {
-        return(Vector3.one);
+        float size = UnityEngine.Random.Range(minScale, maxScale);
+
+        return (new Vector3(size, size, size));
     }
 
     public virtual Vector3 GetRotation()
     {
-        return(rotation);
+        float turn = UnityEngine.Random.Range(minRotation, maxRotation);
+
+        return (new Vector3(0.0f, turn, 0.0f));
     }
 
     public virtual int GetCount()

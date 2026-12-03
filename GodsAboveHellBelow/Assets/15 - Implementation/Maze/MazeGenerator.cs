@@ -57,6 +57,12 @@ namespace GodsAboveHellBelow
             }
         }
 
+        /**
+         * TraversePath() - Is a callback function that linearly traverses
+         * through all of the maze cells that makes up the path from the
+         * starting cell to the ending cell.  Each cell is returned in the
+         * call back along with a maze cell type enumeration.
+         */
         public void TraversePath(Action<MazeCell, PathRenderType> mazeCellCB)
         {
             int count = 1;
@@ -66,12 +72,16 @@ namespace GodsAboveHellBelow
             {
                 PathRenderType type = (count++ % areaCount) == 0 ? PathRenderType.ARENA : PathRenderType.PATH;
 
-                Debug.Log($"count: {count}, areaCount: {areaCount}, type: {type}");
-
                 mazeCellCB(cell, type);
             }
         }
 
+        /**
+         * WalkMaze() - If the neighor is valid, the maze cell is placed in the
+         * maze stack and marked as visited.  If the neighbor is null, a new
+         * neighor needs to be investigated.  The new neighbor is choosen by
+         * popping the maze stack and continuing processing.
+         */
         private void WalkMaze(MazeCell neighbor)
         {
             if (neighbor != null)

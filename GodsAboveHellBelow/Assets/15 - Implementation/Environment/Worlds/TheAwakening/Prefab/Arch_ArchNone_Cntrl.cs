@@ -9,6 +9,8 @@ public class Arch_ArchNone_Cntrl : MonoBehaviour
     void Start()
     {
         debrisModifer = new MultiPrefabModifier(debris, 0, 0, 7, 3.0f);
+        debrisModifer.SetScale(0.5f, 1.0f);
+        debrisModifer.SetRotationRange(0.0f, 360.0f);
 
         new Framework(gameObject)
         .SetTileSize(6.0f)
