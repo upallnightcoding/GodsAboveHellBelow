@@ -2,29 +2,32 @@
 using System;
 using UnityEngine;
 
-public class BaseNorthSouthCntrl : MonoBehaviour
+namespace GodsAboveHellBelow
 {
-    [SerializeField] private GameObject floorPrefab;
-    [SerializeField] private GameObject planeFloorPrefab;
-    [SerializeField] private GameObject roadPrefab;
-    [SerializeField] private GameObject[] alleyPrefab;
-    [SerializeField] private GameObject[] debris;
-    
-    [SerializeField] private float tileSize = 1.0f;
-
-    void Start()
+    public class BaseNorthSouthCntrl : MonoBehaviour
     {
-        Modifier roadModifer = new PrefabModifier(roadPrefab);
-        Modifier floorModifer = new PrefabModifier(floorPrefab);
-        Modifier planeFloorModifer = new PrefabModifier(planeFloorPrefab);
+        [SerializeField] private GameObject floorPrefab;
+        [SerializeField] private GameObject planeFloorPrefab;
+        [SerializeField] private GameObject roadPrefab;
+        [SerializeField] private GameObject[] alleyPrefab;
+        [SerializeField] private GameObject[] debris;
 
-        new Framework(gameObject)
-        .SetTileSize(6.0f)
-        .SetRotation(roadModifer, 0.0f)
-        .CreateRowObject(roadModifer, 7, 0, 3)
-        .CreateRowObject(floorModifer, 7, -1, 3)
-        .CreateRowObject(planeFloorModifer, 7, 0, 3)
-        .CreateRowObject(floorModifer, 7, 1, 3)
-        ;
+        [SerializeField] private float tileSize = 1.0f;
+
+        void Start()
+        {
+            Modifier roadModifer = new PrefabModifier(roadPrefab);
+            Modifier floorModifer = new PrefabModifier(floorPrefab);
+            Modifier planeFloorModifer = new PrefabModifier(planeFloorPrefab);
+
+            new Framework(gameObject)
+            .SetTileSize(6.0f)
+            .SetRotation(roadModifer, 0.0f)
+            .CreateRowObject(roadModifer, 7, 0, 3)
+            .CreateRowObject(floorModifer, 7, -1, 3)
+            .CreateRowObject(planeFloorModifer, 7, 0, 3)
+            .CreateRowObject(floorModifer, 7, 1, 3)
+            ;
+        }
     }
 }
