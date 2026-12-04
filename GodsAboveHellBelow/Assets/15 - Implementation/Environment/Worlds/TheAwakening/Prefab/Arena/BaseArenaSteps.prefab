@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6366739537008581956}
   m_Layer: 0
-  m_Name: BaseAreaSteps_Prefab
+  m_Name: BaseArenaSteps
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

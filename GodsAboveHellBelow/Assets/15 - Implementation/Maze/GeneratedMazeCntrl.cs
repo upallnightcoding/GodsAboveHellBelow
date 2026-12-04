@@ -49,18 +49,21 @@ namespace GodsAboveHellBelow
                 }
                 else
                 {
+                    TheAwakeningSO.PrefabPositionRecord record;
                     int prevDir = (int)mazeCell.BackwardPathDirection;
                     int nextDir = (int)mazeCell.ForwardPathDirection;
-                    int directionCode = prevDir + nextDir; 
+                    int directionCode = prevDir + nextDir;
 
-                    switch(pathType)
+                    switch (pathType)
                     {
                         case PathRenderType.PATH:
-                            TheAwakeningSO.PrefabPositionRecord record = mazeData.GetPrefabPosition(directionCode);
+                            record = mazeData.GetPrefabPosition(directionCode);
                             Instantiate(record.prefab, position, Quaternion.Euler(0.0f, record.yRotation, 0.0f));
                             break;
                         case PathRenderType.ARENA:
-                            Instantiate(mazeData.arenaPrefab, position, Quaternion.Euler(0.0f, 0.0f, 0.0f));
+                            //Instantiate(mazeData.arenaPrefab, position, Quaternion.Euler(0.0f, 0.0f, 0.0f));
+                            record = mazeData.GetArenaPrefabPosition(directionCode);
+                            Instantiate(record.prefab, position, Quaternion.Euler(0.0f, record.yRotation, 0.0f));
                             break;
                     }
 

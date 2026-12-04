@@ -24,15 +24,18 @@ namespace GodsAboveHellBelow
         }
 
         [SerializeField] private List<PrefabPositionRecord> prefabPositions = new List<PrefabPositionRecord>();
+        [SerializeField] private List<PrefabPositionRecord> prefabArenaPositions = new List<PrefabPositionRecord>();
 
         private Dictionary<int, PrefabPositionRecord> prefabPositionDict = null;
+        private Dictionary<int, PrefabPositionRecord> prefabArenaPositionDict = null;
 
         private void OnEnable()
         {
-            LoadMap();
+            LoadPathMap();
+            LoadArenaMap();
         }
 
-        private void LoadMap()
+        private void LoadPathMap()
         {
             prefabPositionDict = new Dictionary<int, PrefabPositionRecord>();
 
@@ -42,9 +45,33 @@ namespace GodsAboveHellBelow
             }
         }
 
+        private void LoadArenaMap()
+        {
+            prefabArenaPositionDict = new Dictionary<int, PrefabPositionRecord>();
+
+            foreach (var record in prefabArenaPositions)
+            {
+                prefabArenaPositionDict[record.directionCode] = record;
+            }
+        }
+
         public PrefabPositionRecord GetPrefabPosition(int directionCode)
         {
             if (prefabPositionDict.TryGetValue(directionCode, out PrefabPositionRecord record))
+            {
+                return new PrefabPositionRecord
+                {
+                    prefab = record.prefab,
+                    yRotation = record.yRotation
+                };
+            }
+
+            return new PrefabPositionRecord();
+        }
+
+        public PrefabPositionRecord GetArenaPrefabPosition(int directionCode)
+        {
+            if (prefabArenaPositionDict.TryGetValue(directionCode, out PrefabPositionRecord record))
             {
                 return new PrefabPositionRecord
                 {
